@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support Orchestrator - Test Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid #e9ecef;
+        }
+
+        .test-section h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .response-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .response-section h3 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        .response-box {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 100px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-healthy {
+            background: #28a745;
+        }
+
+        .status-error {
+            background: #dc3545;
+        }
+
+        .status-loading {
+            background: #ffc107;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .service-status {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .service-card h4 {
+            margin-bottom: 10px;
+            color: #495057;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+        }
+
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .success {
+            color: #155724;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Customer Support Orchestrator</h1>
+            <p>Test Interface for AI-Powered Customer Support System</p>
+        </div>
+
+        <div class="main-content">
+            <div class="test-section">
+                <h2>🔧 Service Health Check</h2>
+                <div class="service-status" id="serviceStatus">
+                    <div class="service-card">
+                        <h4>Main Orchestrator</h4>
+                        <span class="status-indicator status-loading" id="mainStatus"></span>
+                        <span id="mainText">Checking...</span>
+                    </div>
+                    <div class="service-card">
+                        <h4>SQL MCP</h4>
+                        <span class="status-indicator status-loading" id="sqlStatus"></span>
+                        <span id="sqlText">Checking...</span>
+                    </div>
+                    <div class="service-card">
+                        <h4>Email MCP</h4>
+                        <span class="status-indicator status-loading" id="emailStatus"></span>
+                        <span id="emailText">Checking...</span>
+                    </div>
+                    <div class="service-card">
+                        <h4>Slack MCP</h4>
+                        <span class="status-indicator status-loading" id="slackStatus"></span>
+                        <span id="slackText">Checking...</span>
+                    </div>
+                </div>
+                <button class="btn" onclick="checkAllServices()">🔄 Refresh Status</button>
+            </div>
+
+            <div class="test-section">
+                <h2>💬 Test Customer Queries</h2>
+                <div class="form-group">
+                    <label for="customerId">Customer ID:</label>
+                    <input type="text" id="customerId" value="123" placeholder="Enter customer ID">
+                </div>
+                <div class="form-group">
+                    <label for="queryType">Query Type:</label>
+                    <select id="queryType" onchange="updateQueryPlaceholder()">
+                        <option value="faq">FAQ Query</option>
+                        <option value="db">Database Query</option>
+                        <option value="escalation">Escalation Query</option>
+                        <option value="custom">Custom Query</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="queryText">Query:</label>
+                    <textarea id="queryText" placeholder="Enter your query here..."></textarea>
+                </div>
+                <button class="btn" onclick="sendQuery()" id="sendBtn">🚀 Send Query</button>
+                
+                <div class="response-section">
+                    <h3>📋 Response</h3>
+                    <div class="response-box" id="responseBox">No response yet...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section" style="margin: 0 30px 30px 30px;">
+            <h2>🔍 Direct MCP Testing</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h3>SQL MCP Test</h3>
+                    <div class="form-group">
+                        <label for="sqlQuery">SQL Query:</label>
+                        <input type="text" id="sqlQuery" value="SELECT * FROM customers WHERE id = :customer_id">
+                    </div>
+                    <button class="btn" onclick="testSqlMCP()">Test SQL</button>
+                    <div class="response-box" id="sqlResponse">No response yet...</div>
+                </div>
+                <div>
+                    <h3>Email MCP Test</h3>
+                    <div class="form-group">
+                        <label for="emailSubject">Subject:</label>
+                        <input type="text" id="emailSubject" value="Test Email">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailMessage">Message:</label>
+                        <textarea id="emailMessage" placeholder="Enter email message...">This is a test email from the orchestrator.</textarea>
+                    </div>
+                    <button class="btn" onclick="testEmailMCP()">Test Email</button>
+                    <div class="response-box" id="emailResponse">No response yet...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Predefined queries
+        const predefinedQueries = {
+            faq: "What is your return policy?",
+            db: "What is my account balance?",
+            escalation: "I need to speak to a manager immediately",
+            custom: ""
+        };
+
+        // Update query placeholder when type changes
+        function updateQueryPlaceholder() {
+            const queryType = document.getElementById('queryType').value;
+            const queryText = document.getElementById('queryText');
+            queryText.value = predefinedQueries[queryType];
+        }
+
+        // Check service health
+        async function checkService(url, statusElement, textElement) {
+            try {
+                const response = await fetch(url + '/health');
+                if (response.ok) {
+                    const data = await response.json();
+                    statusElement.className = 'status-indicator status-healthy';
+                    textElement.textContent = 'Healthy';
+                    return true;
+                } else {
+                    throw new Error('Service not responding');
+                }
+            } catch (error) {
+                statusElement.className = 'status-indicator status-error';
+                textElement.textContent = 'Error';
+                return false;
+            }
+        }
+
+        // Check all services
+        async function checkAllServices() {
+            const services = [
+                { url: 'http://localhost:8000', status: 'mainStatus', text: 'mainText' },
+                { url: 'http://localhost:8001', status: 'sqlStatus', text: 'sqlText' },
+                { url: 'http://localhost:8002', status: 'emailStatus', text: 'emailText' },
+                { url: 'http://localhost:8004', status: 'slackStatus', text: 'slackText' } // Note: using port 8004
+            ];
+
+            for (const service of services) {
+                const statusElement = document.getElementById(service.status);
+                const textElement = document.getElementById(service.text);
+                statusElement.className = 'status-indicator status-loading';
+                textElement.textContent = 'Checking...';
+                
+                await checkService(service.url, statusElement, textElement);
+            }
+        }
+
+        // Send query to main orchestrator
+        async function sendQuery() {
+            const customerId = document.getElementById('customerId').value;
+            const query = document.getElementById('queryText').value;
+            const responseBox = document.getElementById('responseBox');
+            const sendBtn = document.getElementById('sendBtn');
+
+            if (!query.trim()) {
+                alert('Please enter a query');
+                return;
+            }
+
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Sending...';
+            responseBox.textContent = 'Sending query...';
+
+            try {
+                const response = await fetch('http://localhost:8000/query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        customer_id: customerId
+                    })
+                });
+
+                const data = await response.json();
+                responseBox.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                responseBox.textContent = `Error: ${error.message}`;
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = '🚀 Send Query';
+            }
+        }
+
+        // Test SQL MCP directly
+        async function testSqlMCP() {
+            const customerId = document.getElementById('customerId').value;
+            const sqlQuery = document.getElementById('sqlQuery').value;
+            const responseBox = document.getElementById('sqlResponse');
+
+            responseBox.textContent = 'Testing SQL MCP...';
+
+            try {
+                const response = await fetch('http://localhost:8001/query_db', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: sqlQuery,
+                        customer_id: customerId
+                    })
+                });
+
+                const data = await response.json();
+                responseBox.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                responseBox.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // Test Email MCP directly
+        async function testEmailMCP() {
+            const customerId = document.getElementById('customerId').value;
+            const subject = document.getElementById('emailSubject').value;
+            const message = document.getElementById('emailMessage').value;
+            const responseBox = document.getElementById('emailResponse');
+
+            responseBox.textContent = 'Testing Email MCP...';
+
+            try {
+                const response = await fetch('http://localhost:8002/send_email', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        subject: subject,
+                        message: message,
+                        customer_id: customerId
+                    })
+                });
+
+                const data = await response.json();
+                responseBox.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                responseBox.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateQueryPlaceholder();
+            checkAllServices();
+        });
+    </script>
+</body>
+</html>
